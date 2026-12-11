@@ -18,3 +18,21 @@
     2. Multiple scheduled callbacks execute, triggering unnecessary search requests while user still typing.
     Added clearTimeout() in the effect cleanup function.
     3. Added clearTimeout() in the effect cleanup function, search callback now executes after the pause from user typing, rather than for every keystroke.
+
+## Part 2 — Adding Features
+
+# 1. URL-synced filter
+
+    1. Added URL query parameters to preserve selected filter across page refresh, including Back/forward navigation.
+
+# 2. Optimistic toggle
+
+    1. Updated task completion immediately in UI and added rollback with error message when request fails.
+
+# 3. Proper debounced search
+
+    1. Added debounce to stop unnecessary request while typing. Used request IDs to prevent stale responses from updating the task list.
+
+# 4. Loading and error states
+
+    1. Added error message using state and retry button to handle failed task-fetch requests.
