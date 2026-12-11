@@ -26,11 +26,17 @@ function App() {
 
   async function handleToggle(id) {
     const updated = await toggleTask(id);
-    const task = tasks.find((t) => t.id === id);
-    if (task) {
-      task.completed = updated.completed;
-    }
-    setTasks(tasks);
+    // const task = tasks.map((t) =>
+    //   t.id === id ? { ...t, completed: updated.completed } : t,
+    // );
+    // if (task) {
+    //   task.completed = updated.completed;
+    // }
+    setTasks((prev) =>
+      prev.map((t) =>
+        t.id === id ? { ...t, completed: updated.completed } : t,
+      ),
+    );
   }
 
   async function handleDelete(id) {
@@ -39,17 +45,24 @@ function App() {
   }
 
   return (
-    <div className="app">
+    <div className='app'>
       <h1>Task Manager</h1>
 
       <TaskForm onAdd={handleAdd} />
-      <FilterBar filter={filter} onChange={setFilter} />
+      <FilterBar
+        filter={filter}
+        onChange={setFilter}
+      />
       <SearchBox onSearch={setQuery} />
 
       {loading ? (
         <p>Loading…</p>
       ) : (
-        <TaskList tasks={tasks} onToggle={handleToggle} onDelete={handleDelete} />
+        <TaskList
+          tasks={tasks}
+          onToggle={handleToggle}
+          onDelete={handleDelete}
+        />
       )}
     </div>
   );

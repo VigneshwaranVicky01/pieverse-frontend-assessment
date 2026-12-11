@@ -31,6 +31,7 @@ implementation — if any of these don't, there's a bug to fix:
 > 💡 Tip: Try clicking quickly through filters while the list is still loading, and try typing fast in the search box — race conditions and debounce bugs are much easier to see in motion than by reading code top to bottom.
 
 For each bug you find, briefly explain in your `NOTES.md`:
+
 - What was wrong
 - Why it was a problem (what a user would actually experience)
 - How you fixed it
@@ -52,11 +53,11 @@ You don't need to gold-plate every feature — working, well-tested, reasonably 
 
 ## 🛠️ Tech Stack
 
-| Layer | Technology |
-|---|---|
-| UI | React 18 (functional components + hooks) |
-| Build tool | Vite |
-| Testing | Vitest + React Testing Library |
+| Layer      | Technology                               |
+| ---------- | ---------------------------------------- |
+| UI         | React 18 (functional components + hooks) |
+| Build tool | Vite                                     |
+| Testing    | Vitest + React Testing Library           |
 
 You're welcome to bring in small, well-justified libraries (e.g. a debounce helper) if they genuinely simplify things — just note your choice in `NOTES.md`. Please don't rewrite the app in a different framework or add a heavy state-management library for this exercise.
 
@@ -64,12 +65,12 @@ You're welcome to bring in small, well-justified libraries (e.g. a debounce help
 
 ## ✅ Evaluation Criteria
 
-| Criteria | What we're looking for |
-|---|---|
-| **Correctness** | Bugs are actually fixed, not just papered over |
-| **React fundamentals** | Correct use of state, keys, effects, and cleanup |
-| **Async handling** | Race conditions and stale data are handled deliberately, not by luck |
-| **Testing** | Meaningful tests covering both the fixes and the new features |
-| **Communication** | Clear `NOTES.md` explaining what you found and why you made the choices you did |
+| Criteria               | What we're looking for                                                          |
+| ---------------------- | ------------------------------------------------------------------------------- |
+| **Correctness**        | Bugs are actually fixed, not just papered over                                  |
+| **React fundamentals** | Correct use of state, keys, effects, and cleanup                                |
+| **Async handling**     | Race conditions and stale data are handled deliberately, not by luck            |
+| **Testing**            | Meaningful tests covering both the fixes and the new features                   |
+| **Communication**      | Clear `NOTES.md` explaining what you found and why you made the choices you did |
 
 ---

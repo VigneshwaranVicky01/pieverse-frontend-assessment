@@ -4,18 +4,20 @@ function SearchBox({ onSearch }) {
   const [value, setValue] = useState('');
 
   useEffect(() => {
-    setTimeout(() => {
+    const timer = setTimeout(() => {
       onSearch(value);
     }, 300);
+
+    return () => clearTimeout(timer);
   }, [value, onSearch]);
 
   return (
     <input
-      type="search"
-      placeholder="Search tasks…"
+      type='search'
+      placeholder='Search tasks…'
       value={value}
       onChange={(e) => setValue(e.target.value)}
-      className="search-box"
+      className='search-box'
     />
   );
 }
